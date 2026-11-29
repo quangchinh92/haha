@@ -23,7 +23,7 @@ import org.hibernate.annotations.UpdateTimestamp;
  * A role that exists inside one app (e.g. ADMIN, MANAGER, STAFF). The same code may be reused in
  * different apps.
  */
-@Entity
+@Entity(name = "Role")
 @Table(
     name = "roles",
     uniqueConstraints =

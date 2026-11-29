@@ -19,7 +19,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -28,13 +27,12 @@ import org.hibernate.annotations.UpdateTimestamp;
  * An application/system that users can be given access to (e.g. "ADMIN_PORTAL", "BOOKING_WEB",
  * "KITCHEN_DISPLAY").
  */
-@Entity
+@Entity(name = "App")
 @Table(
     name = "apps",
     uniqueConstraints = @UniqueConstraint(name = "uk_apps_code", columnNames = "code"))
 @Getter
 @Setter
-@NoArgsConstructor
 public class AppEntity implements Serializable {
 
   private static final long serialVersionUID = 1L;

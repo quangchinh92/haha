@@ -7,8 +7,10 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 /** Roles are defined per app; the role code is unique inside an app. */
+@Repository
 public interface RoleRepository extends JpaRepository<RoleEntity, Long> {
 
   @Query("select r from Role r where r.app.id = :appId order by r.name")

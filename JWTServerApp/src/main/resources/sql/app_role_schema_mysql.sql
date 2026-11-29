@@ -15,7 +15,6 @@ CREATE TABLE apps (
     name        VARCHAR(150) NOT NULL,
     description VARCHAR(500) NULL,
     active      TINYINT(1)   NOT NULL DEFAULT 1,
-    aes_key     VARCHAR(255) NOT NULL,   -- Base64 AES-256 key of this app
 
     PRIMARY KEY (id),
     CONSTRAINT uk_apps_code UNIQUE (code)
@@ -53,7 +52,7 @@ CREATE TABLE user_apps (
     CONSTRAINT uk_user_apps_user_app UNIQUE (user_id, app_id),
     KEY idx_user_apps_user (user_id),
     KEY idx_user_apps_app (app_id),
-    CONSTRAINT fk_user_apps_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_user_apps_user FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE,
     CONSTRAINT fk_user_apps_app  FOREIGN KEY (app_id)  REFERENCES apps (id)  ON DELETE CASCADE,
     CONSTRAINT chk_user_apps_status CHECK (status IN ('ACTIVE', 'SUSPENDED'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

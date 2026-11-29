@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 /**
  * Memberships (user <-> app, with roles).
@@ -17,6 +18,7 @@ import org.springframework.data.repository.query.Param;
  *
  * <p>Bulk @Modifying queries must run inside a transaction (@Transactional on the service).
  */
+@Repository
 public interface UserAppRepository extends JpaRepository<UserAppEntity, Long> {
 
   // ------------------------------------------------------------------ lookups (roles fetched)
@@ -40,7 +42,7 @@ public interface UserAppRepository extends JpaRepository<UserAppEntity, Long> {
   @Query(
       "select distinct ua from UserApp ua join fetch ua.app a left join fetch ua.roles "
           + "where ua.user.id = :userId "
-          + "and ua.status = com.restaurant.entity.enums.MembershipStatus.ACTIVE and a.active = true "
+          + "and ua.status = chinhtran.JWTServerApp.consts.MembershipStatus.ACTIVE and a.active = true "
           + "order by a.name")
   List<UserAppEntity> findUsableByUserId(@Param("userId") Long userId);
 
@@ -65,14 +67,14 @@ public interface UserAppRepository extends JpaRepository<UserAppEntity, Long> {
   @Query(
       "select count(ua) > 0 from UserApp ua "
           + "where ua.user.id = :userId and ua.app.code = :appCode and ua.app.active = true "
-          + "and ua.status = com.restaurant.entity.enums.MembershipStatus.ACTIVE")
+          + "and ua.status = chinhtran.JWTServerApp.consts.MembershipStatus.ACTIVE")
   boolean hasActiveAccess(@Param("userId") Long userId, @Param("appCode") String appCode);
 
   /** Role codes of the user in that app (empty when there is no usable membership). */
   @Query(
       "select r.code from UserApp ua join ua.roles r "
           + "where ua.user.id = :userId and ua.app.code = :appCode and ua.app.active = true "
-          + "and ua.status = com.restaurant.entity.enums.MembershipStatus.ACTIVE order by r.code")
+          + "and ua.status = chinhtran.JWTServerApp.consts.MembershipStatus.ACTIVE order by r.code")
   List<String> findRoleCodes(@Param("userId") Long userId, @Param("appCode") String appCode);
 
   // ------------------------------------------------------------------ guarded status changes
@@ -80,23 +82,23 @@ public interface UserAppRepository extends JpaRepository<UserAppEntity, Long> {
 
   @Modifying(clearAutomatically = true, flushAutomatically = true)
   @Query(
-      "update UserApp ua set ua.status = com.restaurant.entity.enums.MembershipStatus.ACTIVE "
+      "update UserApp ua set ua.status = chinhtran.JWTServerApp.consts.MembershipStatus.ACTIVE "
           + "where ua.id = :id")
   int activate(@Param("id") Long id);
 
   /** Refuses memberships of the system app (app id 1). */
   @Modifying(clearAutomatically = true, flushAutomatically = true)
   @Query(
-      "update UserApp ua set ua.status = com.restaurant.entity.enums.MembershipStatus.SUSPENDED "
+      "update UserApp ua set ua.status = chinhtran.JWTServerApp.consts.MembershipStatus.SUSPENDED "
           + "where ua.id = :id and ua.app.id <> 1")
   int suspend(@Param("id") Long id);
 
   /** Suspends the user in every app EXCEPT the system app (app id 1). */
   @Modifying(clearAutomatically = true, flushAutomatically = true)
   @Query(
-      "update UserApp ua set ua.status = com.restaurant.entity.enums.MembershipStatus.SUSPENDED "
+      "update UserApp ua set ua.status = chinhtran.JWTServerApp.consts.MembershipStatus.SUSPENDED "
           + "where ua.user.id = :userId and ua.app.id <> 1 "
-          + "and ua.status <> com.restaurant.entity.enums.MembershipStatus.SUSPENDED")
+          + "and ua.status <> chinhtran.JWTServerApp.consts.MembershipStatus.SUSPENDED")
   int suspendAllByUserId(@Param("userId") Long userId);
 
   /** Generic setter; SUSPENDED is silently refused for the system app. */
@@ -104,6 +106,6 @@ public interface UserAppRepository extends JpaRepository<UserAppEntity, Long> {
   @Query(
       "update UserApp ua set ua.status = :status "
           + "where ua.id = :id and (ua.app.id <> 1 or :status <> "
-          + "com.restaurant.entity.enums.MembershipStatus.SUSPENDED)")
+          + "chinhtran.JWTServerApp.consts.MembershipStatus.SUSPENDED)")
   int updateStatus(@Param("id") Long id, @Param("status") MembershipStatus status);
 }

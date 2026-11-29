@@ -32,7 +32,7 @@ import org.hibernate.annotations.UpdateTimestamp;
  * is what makes the model multi-user and multi-app: User 1 --- N UserApp N --- 1 App, and UserApp N
  * --- N Role.
  */
-@Entity
+@Entity(name = "UserApp")
 @Table(
     name = "user_apps",
     uniqueConstraints =

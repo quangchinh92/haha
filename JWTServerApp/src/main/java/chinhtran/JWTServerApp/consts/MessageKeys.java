@@ -274,6 +274,9 @@ public final class MessageKeys {
     /** User {0} has no access to app {1} */
     public static final String NOT_FOUND = "userapp.notFound";
 
+    /** User {0} has no active access to app {1} */
+    public static final String ACCESS_DENIED = "userapp.access.denied";
+
     /** Membership in the system app (id {0}) cannot be suspended */
     public static final String SUSPEND_SYSTEM = "userapp.suspend.system";
   }

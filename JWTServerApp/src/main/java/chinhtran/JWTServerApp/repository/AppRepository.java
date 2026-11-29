@@ -23,6 +23,7 @@ import org.springframework.data.repository.query.Param;
  *
  * <p>Bulk @Modifying queries must run inside a transaction (@Transactional on the service).
  */
+@org.springframework.stereotype.Repository
 public interface AppRepository extends Repository<AppEntity, Long> {
 
   // ------------------------------------------------------------------ create / read
