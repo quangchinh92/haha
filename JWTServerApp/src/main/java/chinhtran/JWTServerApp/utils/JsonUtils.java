@@ -1,6 +1,6 @@
 package chinhtran.JWTServerApp.utils;
 
-import chinhtran.JWTServerApp.consts.Message;
+import chinhtran.JWTServerApp.consts.MessageKeys;
 import chinhtran.JWTServerApp.exceptions.SystemException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -19,7 +19,7 @@ public class JsonUtils {
     try {
       return mapper.writeValueAsString(input);
     } catch (JsonProcessingException e) {
-      throw new SystemException(Message.SYS_ERR_001);
+      throw new SystemException(MessageKeys.Common.SYSTEM_ERROR);
     }
   }
 }

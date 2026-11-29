@@ -1,7 +1,6 @@
 package chinhtran.JWTServerApp.service;
 
 public interface AESService {
-
   /**
    * Encrypt.
    *

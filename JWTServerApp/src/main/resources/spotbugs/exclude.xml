@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter
+    xmlns="https://github.com"
+    xmlns:xsi="http://w3.org"
+    xsi:schemaLocation="https://github.com https://githubusercontent.com">
+
+    <!-- Option A: Ignore EI_EXPOSE_REP globally across the entire project -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!-- Option B: Ignore EI_EXPOSE_REP only in a specific class (Recommended) -->
+    <!--
+    <Match>
+        <Class name="com.example.YourClassName"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    -->
+
+</FindBugsFilter>

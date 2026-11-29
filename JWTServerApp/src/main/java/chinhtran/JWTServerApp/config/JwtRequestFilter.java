@@ -1,7 +1,7 @@
 package chinhtran.JWTServerApp.config;
 
 import chinhtran.JWTServerApp.consts.CLAIMS;
-import chinhtran.JWTServerApp.consts.Message;
+import chinhtran.JWTServerApp.consts.MessageKeys;
 import chinhtran.JWTServerApp.exceptions.model.ApiError;
 import chinhtran.JWTServerApp.exceptions.model.Error;
 import chinhtran.JWTServerApp.repository.entity.UserEntity.MyGrantedAuthority;
@@ -106,8 +106,10 @@ public class JwtRequestFilter extends OncePerRequestFilter {
   private ApiError createUnauthorizedApiErrorExpired() {
     return new ApiError(
         Error.builder()
-            .code(Message.AUTH_ERR_002)
-            .message(messageSource.getMessage(Message.AUTH_ERR_002, null, Locale.ENGLISH))
+            .code(MessageKeys.Authentication.TOKEN_EXPIRED)
+            .message(
+                messageSource.getMessage(
+                    MessageKeys.Authentication.TOKEN_EXPIRED, null, Locale.ENGLISH))
             .build());
   }
 
@@ -119,8 +121,10 @@ public class JwtRequestFilter extends OncePerRequestFilter {
   private ApiError createForbiddenApiError() {
     return new ApiError(
         Error.builder()
-            .code(Message.AUTH_ERR_003)
-            .message(messageSource.getMessage(Message.AUTH_ERR_003, null, Locale.ENGLISH))
+            .code(MessageKeys.Authentication.TOKEN_INVALID)
+            .message(
+                messageSource.getMessage(
+                    MessageKeys.Authentication.TOKEN_INVALID, null, Locale.ENGLISH))
             .build());
   }
 }

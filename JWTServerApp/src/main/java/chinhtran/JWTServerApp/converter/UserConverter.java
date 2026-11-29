@@ -22,7 +22,6 @@ public class UserConverter {
     data.setUsername(userEntity.getUsername());
     data.setName(userEntity.getName());
     data.setEmail(userEntity.getEmail());
-    data.setType(userEntity.getType());
     data.setPhoneNumber(userEntity.getPhoneNumber());
     data.setUpdatedDate(userEntity.getUpdatedDate());
     data.setUpdatedPasswordDate(userEntity.getUpdatedPasswordDate());

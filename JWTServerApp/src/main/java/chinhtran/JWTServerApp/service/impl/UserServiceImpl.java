@@ -5,8 +5,7 @@ import chinhtran.JWTServerApp.cache.UserCache;
 import chinhtran.JWTServerApp.cache.models.UserCacheData;
 import chinhtran.JWTServerApp.cache.models.UserEvent;
 import chinhtran.JWTServerApp.consts.CLAIMS;
-import chinhtran.JWTServerApp.consts.Message;
-import chinhtran.JWTServerApp.consts.USER_TYPE;
+import chinhtran.JWTServerApp.consts.MessageKeys;
 import chinhtran.JWTServerApp.controller.user.model.ChangePassReq;
 import chinhtran.JWTServerApp.controller.user.model.UserGetRes;
 import chinhtran.JWTServerApp.controller.user.model.UserPostReq;
@@ -59,14 +58,11 @@ public class UserServiceImpl implements UserService {
     Optional<UserEntity> user = userRepository.findByUsername(userEntity.getUsername());
 
     if (user.isPresent()) {
-      throw new BusinessException(Message.USER_ERR_002);
+      throw new BusinessException(MessageKeys.User.USERNAME_DUPLICATE);
     }
 
     // Encrypt password
     userEntity.setPassword(aesService.encrypt(userEntity.getPassword()));
-
-    // Nomally User
-    userEntity.setType(USER_TYPE.USER.getValue());
 
     Date now = new Date();
     userEntity.setCreatedDate(now);
@@ -97,7 +93,7 @@ public class UserServiceImpl implements UserService {
     UserGetRes userGetRes = getById(id);
 
     if (!model.getLastUpdatedDate().equals(userGetRes.getUpdatedDate())) {
-      throw new BusinessException(Message.USER_ERR_002);
+      throw new BusinessException(MessageKeys.Common.HANTAI_ERROR);
     }
 
     Date now = new Date();
@@ -118,14 +114,14 @@ public class UserServiceImpl implements UserService {
   @Transactional
   public void changePass(Long id, ChangePassReq req) {
     if (!req.getNewPassword().equals(req.getConfirmNewPassword())) {
-      throw new BusinessException(Message.CHANGE_PASSWORD_001);
+      throw new BusinessException(MessageKeys.User.PASSWORD_CONFIRM_ERROR);
     }
 
-    // Check userName is exist.
+    // Check userId is exist.
     Optional<UserEntity> user = userRepository.findById(id);
 
-    if (user.isPresent()) {
-      throw new BusinessException(Message.USER_ERR_002);
+    if (!user.isPresent()) {
+      throw new BusinessException(MessageKeys.User.USERNAME_INEXISTS);
     }
 
     userRepository.changePassword(id, aesService.encrypt(req.getNewPassword()));

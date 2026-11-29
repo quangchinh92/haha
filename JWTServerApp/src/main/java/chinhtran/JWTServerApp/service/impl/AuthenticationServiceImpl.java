@@ -1,7 +1,7 @@
 package chinhtran.JWTServerApp.service.impl;
 
 import chinhtran.JWTServerApp.consts.CLAIMS;
-import chinhtran.JWTServerApp.consts.Message;
+import chinhtran.JWTServerApp.consts.MessageKeys;
 import chinhtran.JWTServerApp.controller.auths.model.AuthenticationPostReq;
 import chinhtran.JWTServerApp.controller.auths.model.AuthenticationPostRes;
 import chinhtran.JWTServerApp.exceptions.AuthenticationException;
@@ -42,7 +42,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     UserEntity user =
         userRepository
             .findByUsernameAndPassword(req.getUsername(), aesService.encrypt(req.getPassword()))
-            .orElseThrow(() -> new AuthenticationException(Message.AUTH_ERR_001));
+            .orElseThrow(() -> new AuthenticationException(MessageKeys.Authentication.LOGIN_FAIL));
 
     // Create claims
     Map<String, Object> claims = new HashMap<>();

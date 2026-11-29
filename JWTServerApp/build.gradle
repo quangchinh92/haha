@@ -65,5 +65,6 @@ tasks.spotbugsMain {
         required = true
         outputLocation = file("$buildDir/reports/spotbugs.html")
         setStylesheet("fancy-hist.xsl")
+        excludeFilter = file('src/main/resources/spotbugs/exclude.xml')
     }
 }

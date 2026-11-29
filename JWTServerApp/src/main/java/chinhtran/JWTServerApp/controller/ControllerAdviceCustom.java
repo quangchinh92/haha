@@ -1,6 +1,6 @@
 package chinhtran.JWTServerApp.controller;
 
-import chinhtran.JWTServerApp.consts.Message;
+import chinhtran.JWTServerApp.consts.MessageKeys;
 import chinhtran.JWTServerApp.exceptions.AbstractException;
 import chinhtran.JWTServerApp.exceptions.AuthenticationException;
 import chinhtran.JWTServerApp.exceptions.BusinessException;
@@ -28,8 +28,8 @@ public class ControllerAdviceCustom {
     ApiError apiError =
         new ApiError(
             Error.builder()
-                .code(Message.SYS_ERR_001)
-                .message(getMessage(Message.SYS_ERR_001, null))
+                .code(MessageKeys.Common.SYSTEM_ERROR)
+                .message(getMessage(MessageKeys.Common.SYSTEM_ERROR, null))
                 .build());
     return new ResponseEntity<>(apiError, HttpStatus.INTERNAL_SERVER_ERROR);
   }
