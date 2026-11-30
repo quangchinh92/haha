@@ -8,8 +8,8 @@ USE restaurant_db;
 CREATE TABLE apps (
     id          BIGINT       NOT NULL AUTO_INCREMENT,
     version     BIGINT       NOT NULL DEFAULT 0,
-    created_at  DATETIME(6)  NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    updated_at  DATETIME(6)  NULL ON UPDATE CURRENT_TIMESTAMP(6),
+    created_date  DATETIME(6)  NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_date  DATETIME(6)  NULL ON UPDATE CURRENT_TIMESTAMP(6),
 
     code        VARCHAR(50)  NOT NULL,
     name        VARCHAR(150) NOT NULL,
@@ -23,8 +23,8 @@ CREATE TABLE apps (
 CREATE TABLE roles (
     id          BIGINT       NOT NULL AUTO_INCREMENT,
     version     BIGINT       NOT NULL DEFAULT 0,
-    created_at  DATETIME(6)  NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    updated_at  DATETIME(6)  NULL ON UPDATE CURRENT_TIMESTAMP(6),
+    created_date  DATETIME(6)  NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_date  DATETIME(6)  NULL ON UPDATE CURRENT_TIMESTAMP(6),
 
     app_id      BIGINT       NOT NULL,
     code        VARCHAR(50)  NOT NULL,
@@ -40,13 +40,13 @@ CREATE TABLE roles (
 CREATE TABLE user_apps (
     id          BIGINT      NOT NULL AUTO_INCREMENT,
     version     BIGINT      NOT NULL DEFAULT 0,
-    created_at  DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    updated_at  DATETIME(6) NULL ON UPDATE CURRENT_TIMESTAMP(6),
+    created_date  DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_date  DATETIME(6) NULL ON UPDATE CURRENT_TIMESTAMP(6),
 
     user_id     BIGINT      NOT NULL,
     app_id      BIGINT      NOT NULL,
     status      VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
-    granted_at  DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    granted_date  DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
 
     PRIMARY KEY (id),
     CONSTRAINT uk_user_apps_user_app UNIQUE (user_id, app_id),
@@ -70,9 +70,9 @@ CREATE TABLE user_app_roles (
 
 -- Example data
 -- The FIRST row gets id 1 = the system app (cannot be deleted or deactivated).
-INSERT INTO apps (code, name, description, aes_key) VALUES
- ('ADMIN_PORTAL', 'Admin Portal', 'System app: back-office for restaurant managers', TO_BASE64(RANDOM_BYTES(32))),
- ('BOOKING_WEB',  'Booking Website', 'Public booking site', TO_BASE64(RANDOM_BYTES(32)));
+INSERT INTO apps (code, name, description) VALUES
+ ('ADMIN_PORTAL', 'Admin Portal', 'System app: back-office for restaurant managers'),
+ ('BOOKING_WEB',  'Booking Website', 'Public booking site');
 
 INSERT INTO roles (app_id, code, name, is_system)
 SELECT id, 'ADMIN', 'Administrator', 1 FROM apps WHERE code = 'ADMIN_PORTAL'

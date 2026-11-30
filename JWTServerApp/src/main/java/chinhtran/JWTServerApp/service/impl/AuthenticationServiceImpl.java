@@ -10,7 +10,7 @@ import chinhtran.JWTServerApp.repository.entity.UserEntity;
 import chinhtran.JWTServerApp.service.AESService;
 import chinhtran.JWTServerApp.service.AuthenticationService;
 import chinhtran.JWTServerApp.service.JwtService;
-import java.util.HashMap;
+import chinhtran.JWTServerApp.service.provider.AppClaimsProvider;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,13 +21,18 @@ public class AuthenticationServiceImpl implements AuthenticationService {
   public final UserRepository userRepository;
   public final AESService aesService;
   public final JwtService jwtService;
+  public final AppClaimsProvider appClaimsProvider;
 
   @Autowired
   public AuthenticationServiceImpl(
-      UserRepository userRepository, AESService aesService, JwtService jwtService) {
+      UserRepository userRepository,
+      AESService aesService,
+      JwtService jwtService,
+      AppClaimsProvider appClaimsProvider) {
     this.userRepository = userRepository;
     this.aesService = aesService;
     this.jwtService = jwtService;
+    this.appClaimsProvider = appClaimsProvider;
   }
 
   /**
@@ -45,7 +50,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             .orElseThrow(() -> new AuthenticationException(MessageKeys.Authentication.LOGIN_FAIL));
 
     // Create claims
-    Map<String, Object> claims = new HashMap<>();
+    Map<String, Object> claims = appClaimsProvider.buildClaims(user.getId());
     claims.put(CLAIMS.USER_ID.getValue(), user.getId());
     claims.put(CLAIMS.UPDATED_PASSWORD_DATE.getValue(), user.getUpdatedPasswordDate());
 
